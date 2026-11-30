@@ -1,4 +1,5 @@
 # End-to-End Automotive Quality & Service Engineering Suite (Claude Skills)
+![End-to-End Automotive Suite](End-to-End%20Automotive%20Suite_2.png)
 
 **Author:** Vincenzo Grimaldi (`LeanQuality-Architect`)  
 **Domain:** Automotive Quality Management, Service Engineering, VDA MLA / FMEA / DMAIC & Global After-Sales Readiness
