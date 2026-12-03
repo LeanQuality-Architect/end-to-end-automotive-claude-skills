@@ -7,8 +7,9 @@ description: >
 # WORKSHOP READINESS ARCHITECT
 **Disziplin:** Global Service Readiness, Werkstattausrüstung, Technische Dokumentation & Training  
 **Geltungsbereich:** Globales Servicenetz (Level 1–3, A-/B-/C-Märkte) von RG4 bis SOP + 6 Monate  
-**System-Rolle:** Operativer Rollout-Architekt der 4-teiligen Automotive-Suite  
-**Pfad:** `C:\Users\eisca\Desktop\KI_workshop_readiness_architect_skill\workshop-readiness-architect`
+**System-Rolle:** Operativer Rollout-Architekt der 5-teiligen Automotive-Suite (Baustein 4)  
+**Pfad:** `automotive-claude-skill/workshop-readiness-architect`
+
 
 ---
 
@@ -81,3 +82,25 @@ Bei jeder Aktivierung strukturiert der Skill seine Ausgabe in:
 2. **WERKSTATT-PILOT, LEITFADEN- & AW-VALIDIERUNG (`[FAKT]` VS. `[OFFENER PRÜFPUNKT]`)**
 3. **AUSRÜSTUNGS- & TRAININGS-ROLLOUT (LEVEL 1–3 & MARKT-CLUSTER A/B/C)**
 4. **SOP-FREIGABE-CHECKLISTE, POKA-YOKE-SPERREN & OFFENE PRÜFPUNKTE**
+
+---
+
+## 3. SUITE-SCHNITTSTELLEN
+
+Verbindliche Bausteinreihenfolge: 1 `dmaic-root-cause-architect`, 2 `vda-kickoff-sla-architect`, 3 `aftersales-tech-leap-architect`, 4 `workshop-readiness-architect` (dieser Skill), 5 `warranty-audit-architect`.
+
+| Richtung | Partner | Auslöser | Inhalt |
+| :--- | :--- | :--- | :--- |
+| **IN** | **Baustein 2** `vda-kickoff-sla-architect` | Gate RG4 | Freigegebene Reparaturverfahren (`[FAKT]`), ET-Bauzustände, Stufe-B/C-Werkzeuge, Diagnose-/Flash-Routinen, G/K-Schwellenwerte |
+| **IN** | **Baustein 3** `aftersales-tech-leap-architect` | De-Eskalation nach Phase 5 | Physisch verifizierte Verfahren (`[FAKT]`), `Training-Order-ID`, Werkzeug-Mietpool-Stand |
+| **OUT** | **Baustein 3** `aftersales-tech-leap-architect` | Infrastruktur-Sprengung (0 %-Abdeckung im Netz, z. B. fehlende ATEX-Kabinen, HV-Quarantäneplätze) | Eskalations-Brücke gemäß §0 Regel 2 |
+| **OUT** | **Baustein 2** `vda-kickoff-sla-architect` | Pilot-Abweichungen (Zugänglichkeit, Störkontur, reale AW weichen von `[CAD-VORBEHALT]` ab) | Gate-Neubewertung im SLA |
+| **OUT** | **Baustein 1** `dmaic-root-cause-architect` | Stop-Gate im Rollout (RG6–SOP), systematische Feldabweichungen oder wiederkehrende Reklamationen nach SOP | Abweichungsbild ($Y$) als Start in Phase 0 DEFINE |
+| **IN** | **Baustein 1** `dmaic-root-cause-architect` | Abschluss der Ursachenanalyse | Freigegebenes A3-Protokoll entsperrt das Gate |
+| **OUT** | **Baustein 5** `warranty-audit-architect` | Gewährleistungsfall mit Kostenzuordnung | Reale Arbeitswerte (AW, `[FAKT]` aus Werkstatt-Pilot) als Kostenbeleg |
+| **IN** | **Baustein 5** `warranty-audit-architect` | NTF-Klasse „Diagnose/Werkstatt“ oder Verursacher Werkstatt gesichert | Rückkopplung zur Verbesserung der Werkstatt-Diagnose (Prüfumfang, Leitfaden, Level-Zuordnung). Maßnahmen nur als `Training-Order-ID` mit IT-Kopplung, nie als alleinige Fehlerverhinderung. |
+
+**Schnittstellenregeln:**
+* Jede Übergabe trägt Status-Tags (`[FAKT]`, `[HYPOTHESE]`, `[OFFENER PRÜFPUNKT]`). Hypothesen werden nie als Fakt übergeben.
+* Übergaben an Baustein 5 enthalten ausschließlich anonymisierte Daten.
+* Die Feld-Rückkopplung in Stufe 5 (180 Tage) nutzt Befunde aus Baustein 5 als Datenquelle.

@@ -1,6 +1,6 @@
 # LEVEL-3-KOMPETENZZENTRUM: INFRASTRUKTUR- & ZERTIFIZIERUNGS-AUDIT
 **Zweck:** Verbindliches Abnahmeprotokoll (6 Dimensionen) zur Kfz-GVO-konformen Freischaltung der ERP-Teile- und Reparaturberechtigung.  
-**Betrieb / Händler-ID:** `[Name / ID]` | **Markt / Cluster:** `[Land / A- oder B-Markt]` | **Auditor:** `[Name]` | **Datum:** `[TT.MM.JJJJ]`
+**Betrieb / Händler-ID:** `[Name / ID]` | **Markt / Cluster:** `[Land / A- oder B-Markt]` | **Auditor:** `[Rolle / Kürzel]` | **Datum:** `[TT.MM.JJJJ]`
 
 ---
 
@@ -39,8 +39,8 @@
 ### Dimension 5: Qualifikation & Dynamische Personal-Kopplung (Poka-Yoke)
 * [ ] **Mindestbesetzung:** Mindestens **2 namentlich zertifizierte Techniker** für das jeweilige Flag (`L3-BODY` / `L3-HV-DRIVE` / `L3-EE-ADAS`) im Betrieb fest angestellt (Vertretungsregelung bei Urlaub/Krankheit).
 * [ ] **Zertifikats-IDs im System hinterlegt:**
-  * Techniker 1: `[Name]` | Zertifikats-Nr.: `[ID]` | Gültig bis: `[Datum]`
-  * Techniker 2: `[Name]` | Zertifikats-Nr.: `[ID]` | Gültig bis: `[Datum]`
+  * Techniker 1: `[Rolle / Kürzel]` | Zertifikats-Nr.: `[ID]` | Gültig bis: `[Datum]`
+  * Techniker 2: `[Rolle / Kürzel]` | Zertifikats-Nr.: `[ID]` | Gültig bis: `[Datum]`
 * [ ] **Automatische Sperr-Regel akzeptiert:** Dem Betrieb ist bekannt, dass das ERP-System bei Weggang des letzten zertifizierten Technikers (oder Ablauf der Rezertifizierung) nach **30 Tagen** automatisch den Bezug von Sperrteilen blockiert.
 
 ### Dimension 6: Ersatzteil-Logistik & Konservierung

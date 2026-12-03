@@ -8,7 +8,7 @@ description: >
 **Disziplin:** Service Engineering, After-Sales Readiness & Global Network Rollout  
 **Geltungsbereich:** Alle Fahrzeuggewerke (Rohbau/Karosserie, HV/Antrieb, Fahrwerk, E/E & ADAS)  
 **System-Rolle:** Eskalations-, Infrastruktur- und Trainings-Architekt bei Technologiesprüngen (RG0–EOP+10)  
-**Pfad:** `C:\Users\eisca\Desktop\KI_aftersales_tech_leap_architect`
+**Pfad:** `automotive-claude-skill/aftersales-tech-leap-architect`
 
 ---
 
@@ -122,3 +122,23 @@ Bei jeder Aktivierung strukturiert der Skill die Ausgabe zwingend in dieser Reih
 3. **INFRASTRUKTUR-, CAE- & VERFAHRENS-DELTA (6 DIMENSIONEN & MARKT-CLUSTER)**
 4. **3-WELLEN-TRAININGSKASKADE & PROJEKTWEITE TRAININGSAUFTRÄGE**
 5. **VERURSACHER-ZUORDNUNG & OFFENE PRÜFPUNKTE**
+
+---
+
+## 5. SUITE-SCHNITTSTELLEN
+
+Verbindliche Bausteinreihenfolge: 1 `dmaic-root-cause-architect`, 2 `vda-kickoff-sla-architect`, 3 `aftersales-tech-leap-architect` (dieser Skill), 4 `workshop-readiness-architect`, 5 `warranty-audit-architect`.
+
+| Richtung | Partner | Auslöser | Inhalt |
+| :--- | :--- | :--- | :--- |
+| **IN** | **Baustein 2** `vda-kickoff-sla-architect` | 0 %-Infrastruktur-Abdeckung im Servicenetz für eine neue Technologie | Sofort-Trigger, Eintritt in Schritt 0 (Triage) |
+| **OUT** | **Baustein 1** `dmaic-root-cause-architect` | Verfahrens-Falsifikation fehlgeschlagen (Prüfverfahren für ein Track-A-Verfahren nicht bestanden), wiederholter CAE-Delta-Status-Reset desselben Verfahrens, Gate-Blocker im kritischen Pfad ohne systemisch geklärte Ursache | Abweichungsbild ($Y$) als Start in Phase 0 DEFINE |
+| **IN** | **Baustein 1** `dmaic-root-cause-architect` | Abschluss der Ursachenanalyse | Freigegebenes A3-Protokoll entsperrt das Gate bzw. führt zur Neubewertung des Verfahrens |
+| **OUT** | **Baustein 4** `workshop-readiness-architect` | De-Eskalation nach Phase 5 (Verfahren physisch verifiziert `[FAKT]`) | Freigegebene Reparaturverfahren, ET-Bauzustände, Stufe-B/C-Werkzeuge, `Training-Order-ID` |
+| **OUT** | **Baustein 5** `warranty-audit-architect` | Altteile und Feldmeldungen aus der Task-Force-Phase | Hand-over-Paket: Altteile aus Eskalationsstufe 3/4 (Werk AS, L3-Hubs), Hotline-Tickets, `TO-PRE-ID`-Verzug, CAE-Delta-Resets, Verursacher-Matrix-Zeilen |
+| **IN** | **Baustein 5** `warranty-audit-architect` | Feldausfall eines freigegebenen Reparaturverfahrens | Status-Reset `[FAKT]` → `[HYPOTHESE – FELDAUSFALL PRÜFUNG LÄUFT]`, Neubewertung von Verfahren, Werkzeug und `Training-Order-ID`. Trainingsbedarf nur als `Training-Order-ID` mit IT-Kopplung. |
+
+**Schnittstellenregeln:**
+* Jede Übergabe trägt Status-Tags (`[FAKT]`, `[HYPOTHESE]`, `[OFFENER PRÜFPUNKT]`). Hypothesen werden nie als Fakt übergeben.
+* Übergaben an Baustein 5 enthalten ausschließlich anonymisierte Daten.
+* Die Rückkopplung in Service-FMEA und Control Plan (Phase 5) nutzt die Feldbefunde aus Baustein 5 als Datenquelle.

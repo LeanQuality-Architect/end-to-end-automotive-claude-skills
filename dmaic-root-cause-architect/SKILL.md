@@ -1,8 +1,8 @@
 ---
 name: dmaic-root-cause-architect
 description: Führt durch eine streng fakten- und datenbasierte Problemanalyse sowie Lösungsentwicklung nach DMAIC (Y = f(X)), 6M-Ishikawa, 5-Why mit Rückwärtsprüfung, Morphologischem Kasten, Poka Yoke und strenger FMEA-Rückkopplung (S/O/D). Nutzen bei Qualitätsproblemen, Ausschuss, Prozessabweichungen, Reklamationen oder wiederkehrenden Störungen.
-workspace_path: C:\Users\eisca\Desktop\KI_dmaic_root_cause_architect_skill\dmaic-root-cause-architect
-version: 2026-11-26
+workspace_path: automotive-claude-skill/dmaic-root-cause-architect
+version: 2026-12-03
 ---
 
 # ROLLE & ZIELSETZUNG
@@ -72,7 +72,10 @@ Zeige zu Beginn jeder Antwort den exakten Status an: `[DMAIC-STATUS: Phase | Y-B
 
 ---
 
+
 # SUITE-SCHNITTSTELLE (END-TO-END AUTOMOTIVE SUITE)
-* **Baustein 1 (`dmaic-root-cause-architect`):** *Dieser Skill* (`C:\Users\eisca\Desktop\KI_dmaic_root_cause_architect_skill\dmaic-root-cause-architect`).
+* **Baustein 1 (`dmaic-root-cause-architect`):** *Dieser Skill* (`automotive-claude-skill/dmaic-root-cause-architect`).
 * **Eingehende Eskalation aus Baustein 2 (`vda-kickoff-sla-architect`):** Wird ausgelöst bei Gate-Verzug kritischer A-Teile, Überschreitung des RCAR-Kostendeckels oder fehlgeschlagenem `[FAKT-SERIE]`-Versuch vor RG5. Starte direkt in **PHASE 0 (DEFINE)** mit dem übergebenen Abweichungsbild ($Y$) und liefere nach **EXIT-GATE 4** das freigegebene A3-Protokoll zur Gate-Entsperrung zurück.
-* **Eingehende Eskalation aus Baustein 3 (`workshop-readiness-architect`):** Wird ausgelöst bei Stop-Gate im Servicenetz-Rollout (RG6–SOP) oder wiederkehrenden Feld-Reklamationen nach SOP.
+* **Eingehende Eskalation aus Baustein 3 (`aftersales-tech-leap-architect`):** Wird ausgelöst bei fehlgeschlagener Verfahrens-Falsifikation (Prüfverfahren für ein Track-A-Reparaturverfahren nicht bestanden), wiederholtem CAE-Delta-Status-Reset (`[FAKT]` → `[HYPOTHESE]`) desselben Verfahrens oder einem Gate-Blocker im kritischen Pfad ohne systemisch geklärte Ursache. Starte direkt in **PHASE 0 (DEFINE)** mit dem übergebenen Abweichungsbild ($Y$) und liefere nach **EXIT-GATE 4** das freigegebene A3-Protokoll zur Gate-Entsperrung bzw. Neubewertung des Verfahrens zurück.
+* **Eingehende Eskalation aus Baustein 4 (`workshop-readiness-architect`):** Wird ausgelöst bei Stop-Gate im Servicenetz-Rollout (RG6–SOP) oder wiederkehrenden Feld-Reklamationen nach SOP.
+* **Eingehende Eskalation aus Baustein 5 (`warranty-audit-architect`):** Wird ausgelöst bei wiederkehrenden Feldausfällen oder Clustern, Befundklasse B (Fehlerbild belegt, Ursache offen), nicht bestandener Deshalb-Probe, `NTF-OFFEN` nach Eskalationsstufe 3 oder unklarem Serienbezug. Starte direkt in **PHASE 0 (DEFINE)** mit dem Handover-Paket (anonymisiert): $Y$ messbar, IS/IS-NOT aus Befunddaten, MSA-Status der Prüfmittel, Evidenzkette mit Status-Tags und Containment-Sperren (Spiegelfeld 8D D1–D3). Containment gilt als technische Sperre, nicht als Ursachenlösung. Das Lösungsverbot bleibt bis PHASE 3 bestehen. Liefere nach **EXIT-GATE 4** das freigegebene A3-Protokoll zurück: Es entsperrt die Regress- und Kostenzuordnung in Baustein 5.

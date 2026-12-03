@@ -1,23 +1,24 @@
 # End-to-End Automotive Quality & Service Engineering Suite (Claude Skills)
-![End-to-End Automotive Suite](End-to-End%20Automotive%20Suite_2.png)
 
 **Author:** Vincenzo Grimaldi (`LeanQuality-Architect`)  
-**Domain:** Automotive Quality Management, Service Engineering, VDA MLA / FMEA / DMAIC & Global After-Sales Readiness
+**Domain:** Automotive Quality Management, Service Engineering, VDA MLA / FMEA / DMAIC & Global After-Sales Readiness  
+**Release:** v2.1 (5 Bausteine)
+![End-to-End Automotive Quality & After-Sales Suite (v2.1)](./End-to-End_Automotive_Suite_v2.1.png)
 
 ---
 
 ## Überblick
 
-Diese Open-Source-Skill-Suite bildet den gesamten Lebenszyklus der präventiven Reifegradabsicherung, technischen Problemlösung und globalen Werkstatt-Readiness in der Automobilindustrie ab – vom Projekt-Kick-off (`RG0`) über den Serienanlauf (`SOP`) bis zum Ende der Ersatzteilversorgung (`EOP + 10 Jahre`).
+Diese Open-Source-Skill-Suite bildet den gesamten Lebenszyklus der präventiven Reifegradabsicherung, technischen Problemlösung, globalen Werkstatt-Readiness und des Gewährleistungsaudits in der Automobilindustrie ab – vom Projekt-Kick-off (`RG0`) über den Serienanlauf (`SOP`) bis zum Ende der Ersatzteilversorgung (`EOP + 10 Jahre`).
 
-Alle vier Bausteine arbeiten nach strengen Engineering-Regeln:
+Alle fünf Bausteine arbeiten nach strengen Engineering-Regeln:
 * **Fakten-Disziplin:** Strikte Trennung zwischen empirisch nachgewiesenen Ergebnissen (`[FAKT]`), Simulationsannahmen (`[CAD-VORBEHALT]`) und unbestätigten Hypothesen (`[HYPOTHESE]`).
 * **Verbot von Fantasiezahlen:** Arbeitswerte (AW), Taktzeiten, Kosten und Vorlaufzeiten werden nicht geschätzt, sondern als `[OFFENER PRÜFPUNKT]` ausgewiesen.
 * **Poka-Yoke-Systemriegel:** Technische Gate-Blocker, IT-Kopplungen (`Training-Order-ID`) und ERP-Teilesperren verhindern ungesicherte Freigaben.
 
 ---
 
-## Die 4 Bausteine der Suite
+## Die 5 Bausteine der Suite
 
 ### 1. `dmaic-root-cause-architect` (Reaktive Problemlösung)
 * **Fokus:** Datenbasierte Ursachenanalyse und Fehlerabstellung bei akuten Qualitätsabweichungen und Gate-Verzügen.
@@ -27,6 +28,7 @@ Alle vier Bausteine arbeiten nach strengen Engineering-Regeln:
 ### 2. `vda-kickoff-sla-architect` (Präventive Reifegradabsicherung RG0–RG7)
 * **Fokus:** Gewerkeübergreifendes Service Level Agreement (Rohbau, HV/Elektrik, E/E & ADAS, Interieur/Exterieur) vom Projektstart bis `EOP + 10 Jahre`.
 * **Kernmechanismen:** Rechtlich-technische Doppel-Prämisse („fabrikneu“ vs. 100 % Originalzustand), Minimum-Plus-Regel, zweistufiger AEKO-Schutz nach RG3, CAE-Watchdog für Crash-Lastpfade, Volumen-Weiche („Werk AS“ vs. Flächen-Rollout) und konzernkonforme AEKO-Kostenspalte.
+
 ### 3. `aftersales-tech-leap-architect` (Task-Force-Protokoll bei Technologiesprüngen)
 * **Fokus:** Sofort-Intervention bei disruptiven Technologiesprüngen (z. B. Vollaluminium-Rohbau, Megacasting, CFK/unbekannte Werkstoffe, 800V-HV, ADAS-Zentralrechner), die bestehende Werkstatt- und Trainings-Infrastrukturen im globalen Servicenetz sprengen (`0 % Abdeckung`).
 * **Kernmechanismen:**
@@ -38,17 +40,29 @@ Alle vier Bausteine arbeiten nach strengen Engineering-Regeln:
 * **Fokus:** Standardisierter Rollout freigegebener Reparaturverfahren (`[FAKT]`), Sonderwerkzeuge (Stufe A/B/C) und ET-Bauzustände im globalen Servicenetz (`RG4` bis `SOP + 6 Monate`).
 * **Kernmechanismen:** Werkstatt-Pilot mit regulären Werkstatt-Technikern, reale Arbeitswert-Ermittlung (AW), Markt-Cluster-Steuerung (`A/B/C` nach Kfz-GVO & Zoll `Carnet ATA`), IT-Kopplung (`Leitfaden = Training-Order-ID`) und SOP-Go-Live-Freigabe.
 
+### 5. `warranty-audit-architect` (Gewährleistungsaudit & Schadteilanalyse)
+* **Fokus:** Schadteilanalyse (0-km / Feld / NTF) nach der Standard-Logik des VDA-Bands „Schadteilanalyse Feld“, Ursachenabsicherung sowie Lieferanten-Regress und Kostenzuordnung von `SOP` bis `EOP + 10 Jahre`.
+* **Kernmechanismen:**
+  * Evidenzkette Symptom → Befund → Ursache, strikt getrennt, mit Deshalb-Probe bei jeder Ursache-Wirkungs-Kette.
+  * Strukturierter NTF-Prozess (`NTF-OFFEN` / `NTF-REPRODUZIERT` / `NTF-GESICHERT`) mit Eskalationsleiter und Ursachenklassen.
+  * Poka-Yoke-Sperren: Chain-of-Custody-Gate, Pflichtfeld-Gate Garantieantrag, Altteil-Rückführ-Kopplung, Regress-Sperre, Frist-Wächter.
+  * Übergabe an Baustein 1 als DMAIC-Phase-0-Paket (Y = f(X), 8D-D1–D3-Spiegelfeld).
+* **Rolle in der Suite:** Nimmt Feld-Input aus Baustein 3 auf, liefert Diagnose-Rückkopplung an Baustein 4 und Regress-Muster zur Schärfung der Lieferanten-SLAs an Baustein 2.
+
 ---
 
 ## Repository-Struktur
 
 ```text
-automotive-claude-skills/
+end-to-end-automotive-claude-skills/
 ├── LICENSE
 ├── README.md
 ├── dmaic-root-cause-architect/
+│   ├── LICENSE
+│   ├── README.md
 │   ├── SKILL.md
-│   └── references/
+│   ├── 6M_KATALOG.md
+│   └── A3_PROTOKOLL_VORLAGE.md
 ├── vda-kickoff-sla-architect/
 │   ├── SKILL.md
 │   └── references/
@@ -60,11 +74,19 @@ automotive-claude-skills/
 │       ├── escalation_briefing_global_training.md
 │       ├── level3_workshop_audit.md
 │       └── milestone_gate_checklist.md
-└── workshop-readiness-architect/
+├── workshop-readiness-architect/
+│   ├── SKILL.md
+│   └── references/
+│       ├── GLOBAL_ROLLOUT_MATRIX.md
+│       └── PILOT_AW_VALIDIERUNG.md
+└── warranty-audit-architect/
     ├── SKILL.md
     └── references/
-        ├── GLOBAL_ROLLOUT_MATRIX.md
-        └── PILOT_AW_VALIDIERUNG.md
+        ├── SCHADTEIL_BEFUNDBERICHT.md
+        ├── NTF_AUDIT_PROTOKOLL.md
+        ├── LIEFERANTEN_REGRESS_DOSSIER.md
+        ├── VERURSACHER_KOSTEN_MATRIX.md
+        └── HANDOVER_DMAIC.md
 ```
 
 ---

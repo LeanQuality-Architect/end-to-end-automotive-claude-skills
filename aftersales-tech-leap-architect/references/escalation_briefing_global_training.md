@@ -1,7 +1,7 @@
 # SOFORT-ESKALATIONS-BRIEFING: GLOBAL TRAINING & AUSSENORGANISATION
 **Projekt / Baureihe:** `[Name / Code]` | **Datum:** `[TT.MM.JJJJ]`  
 **Trigger-Zeitpunkt:** `[Stufe 1: RG0–RG2 | Stufe 2: RG3 | Stufe 3: Tryout | Stufe 4: RG6–SOP / Hard Case]`  
-**Verantwortlich Service Engineering:** `[Name]` | **Empfänger:** `Global Training, Markt-Management (NSC), Werkstattnetz-Entwicklung`
+**Verantwortlich Service Engineering:** `[Rolle / Kürzel]` | **Empfänger:** `Global Training, Markt-Management (NSC), Werkstattnetz-Entwicklung`
 
 ---
 
