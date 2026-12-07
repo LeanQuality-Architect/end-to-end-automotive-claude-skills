@@ -1,29 +1,32 @@
 # End-to-End Automotive Quality & Service Engineering Suite (Claude Skills)
 
 **Author:** Vincenzo Grimaldi (`LeanQuality-Architect`)  
-**Domain:** Automotive Quality Management, Service Engineering, VDA MLA / FMEA / DMAIC & Global After-Sales Readiness  
-**Release:** v2.1 (5 Bausteine)
-![End-to-End Automotive Quality & After-Sales Suite (v2.1)](./End-to-End_Automotive_Suite_v2.1.png)
+**Domain:** Automotive Quality Management, Service Engineering, VDA MLA / FMEA / DMAIC, VDA 6.3 Prozessaudit & Global After-Sales Readiness  
+**Release:** v2.2.0 (6 Bausteine)
+
+![End-to-End Automotive Quality & After-Sales Suite (v2.2.0)](./End-to-End_Automotive_Suite_v2.2.png)
 
 ---
 
 ## Überblick
 
-Diese Open-Source-Skill-Suite bildet den gesamten Lebenszyklus der präventiven Reifegradabsicherung, technischen Problemlösung, globalen Werkstatt-Readiness und des Gewährleistungsaudits in der Automobilindustrie ab – vom Projekt-Kick-off (`RG0`) über den Serienanlauf (`SOP`) bis zum Ende der Ersatzteilversorgung (`EOP + 10 Jahre`).
+Diese Open-Source-Skill-Suite bildet den gesamten Lebenszyklus der präventiven Reifegradabsicherung, technischen Problemlösung, globalen Werkstatt-Readiness, des Gewährleistungsaudits und des Prozessaudits in der Automobilindustrie ab – vom Projekt-Kick-off (`RG0`) über den Serienanlauf (`SOP`) bis zum Ende der Ersatzteilversorgung (`EOP + 10 Jahre`).
 
-Alle fünf Bausteine arbeiten nach strengen Engineering-Regeln:
-* **Fakten-Disziplin:** Strikte Trennung zwischen empirisch nachgewiesenen Ergebnissen (`[FAKT]`), Simulationsannahmen (`[CAD-VORBEHALT]`) und unbestätigten Hypothesen (`[HYPOTHESE]`).
-* **Verbot von Fantasiezahlen:** Arbeitswerte (AW), Taktzeiten, Kosten und Vorlaufzeiten werden nicht geschätzt, sondern als `[OFFENER PRÜFPUNKT]` ausgewiesen.
-* **Poka-Yoke-Systemriegel:** Technische Gate-Blocker, IT-Kopplungen (`Training-Order-ID`) und ERP-Teilesperren verhindern ungesicherte Freigaben.
+Alle sechs Bausteine arbeiten nach strengen Engineering-Regeln:
+* **Fakten-Disziplin:** Strikte Trennung zwischen empirisch nachgewiesenen Ergebnissen (`[FAKT]`), im Audit festgestellten und belegten Abweichungen (`[AUDIT-BEFUND]`), Simulationsannahmen (`[CAD-VORBEHALT]`) und unbestätigten Hypothesen (`[HYPOTHESE]`).
+* **Verbot von Fantasiezahlen:** Arbeitswerte (AW), Taktzeiten, Kosten, Fristen, Schwellen und Vorlaufzeiten werden nicht geschätzt, sondern als `[OFFENER PRÜFPUNKT]` ausgewiesen.
+* **Poka-Yoke-Systemriegel:** Technische Gate-Blocker, IT-Kopplungen (`Training-Order-ID`) und ERP-Teilesperren verhindern ungesicherte Freigaben. Organisatorische Anweisungen („Schulung“, „Sensibilisierung“) gelten nicht als Fehlervermeidung.
+* **Deshalb-Probe:** Jede Ursache-Wirkungs-Kette wird rückwärts geprüft und falsifiziert, bevor eine Ursache als gesichert gilt.
+* **Privacy-Gate:** Keine Klarnamen, FIN nur als Hash, Lieferanten, Kunden und Betriebe nur anonymisiert.
 
 ---
 
-## Die 5 Bausteine der Suite
+## Die 6 Bausteine der Suite
 
 ### 1. `dmaic-root-cause-architect` (Reaktive Problemlösung)
 * **Fokus:** Datenbasierte Ursachenanalyse und Fehlerabstellung bei akuten Qualitätsabweichungen und Gate-Verzügen.
 * **Methodik:** MSA / %GRR, 6M-Ishikawa, 5-Why mit Deshalb-Probe, Falsifikations-Check, Morphologischer Kasten, Poka-Yoke, Control Plan, FMEA-Rückkopplung und A3-Report.
-* **Rolle in der Suite:** Dient als automatische Eskalations-Subroutine für alle anderen Bausteine bei unklaren physikalischen Fehlerursachen.
+* **Rolle in der Suite:** Dient als automatische Eskalations-Subroutine für alle anderen Bausteine bei unklaren physikalischen Fehlerursachen. Das freigegebene A3-Protokoll entsperrt das jeweilige Gate bzw. geht ins Nachaudit von Baustein 6.
 
 ### 2. `vda-kickoff-sla-architect` (Präventive Reifegradabsicherung RG0–RG7)
 * **Fokus:** Gewerkeübergreifendes Service Level Agreement (Rohbau, HV/Elektrik, E/E & ADAS, Interieur/Exterieur) vom Projektstart bis `EOP + 10 Jahre`.
@@ -47,7 +50,57 @@ Alle fünf Bausteine arbeiten nach strengen Engineering-Regeln:
   * Strukturierter NTF-Prozess (`NTF-OFFEN` / `NTF-REPRODUZIERT` / `NTF-GESICHERT`) mit Eskalationsleiter und Ursachenklassen.
   * Poka-Yoke-Sperren: Chain-of-Custody-Gate, Pflichtfeld-Gate Garantieantrag, Altteil-Rückführ-Kopplung, Regress-Sperre, Frist-Wächter.
   * Übergabe an Baustein 1 als DMAIC-Phase-0-Paket (Y = f(X), 8D-D1–D3-Spiegelfeld).
-* **Rolle in der Suite:** Nimmt Feld-Input aus Baustein 3 auf, liefert Diagnose-Rückkopplung an Baustein 4 und Regress-Muster zur Schärfung der Lieferanten-SLAs an Baustein 2.
+* **Rolle in der Suite:** Nimmt Feld-Input aus Baustein 3 auf, liefert Diagnose-Rückkopplung an Baustein 4 und Regress-Muster zur Schärfung der Lieferanten-SLAs an Baustein 2. Löst bei Prozessverdacht ein anlassbezogenes Audit in Baustein 6 aus.
+
+### 6. `vda-63-process-audit-architect` (Prozessaudit nach VDA 6.3)
+* **Fokus:** Prozessaudit nach VDA 6.3 (4. Auflage 2023) für Aftersales, OES (Original Equipment Service), Remanufacturing, Feld-Eskalation und Lieferanten-Absicherung. Baustein 5 analysiert den Einzelfall am Teil, Baustein 6 auditiert die Prozesse, die den Fall entstehen, durchrutschen oder unbehandelt eskalieren ließen.
+* **Die vier Praxis-Modi:**
+
+| Modus | Name | Prozesselemente |
+| :--- | :--- | :--- |
+| 1 | Potenzialanalyse (vor Vergabe/Nominierung) | P1 |
+| 2 | Aftersales- & Service-Audit | P7 |
+| 3 | Anlassbezogenes Audit nach 0-km-/Feld-/Regress-Befund | P6 + P7 |
+| 4 | Vollständiges Prozessaudit | P2 bis P7 |
+
+* **Kernmechanismen:**
+  * Bewertungslogik mit Punkteskala 0/4/6/8/10/n.b., Erfüllungsgrad je Prozesselement, Einstufung A/B/C und automatischen Abstufungsregeln (Prozesselement unter 80 % bzw. unter 70 %, `[*]`-Frage mit 4 oder 0 Punkten). Jede Einstufung ist nur mit ausgeschriebenem Rechenweg gültig.
+  * Turtle-Profil je Prozess, Prüffokus-Checklisten für die Cluster Aftersales-Service, OES, Remanufacturing, Feld-Eskalation und Lieferanten-Absicherung.
+  * Lückenlose Deshalb-Probe bei jeder Abweichung und Poka-Yoke-Maßnahmenhierarchie (organisatorische Maßnahmen werden nicht anerkannt), Wirksamkeitsnachweis im Nachaudit.
+  * Striktes Privacy-Gate und Status-Tags `[FAKT]`, `[AUDIT-BEFUND]`, `[CAD-VORBEHALT]`, `[OFFENER PRÜFPUNKT]`.
+* **Norm-Hinweis:** Der Originalfragenkatalog des VDA-Bandes ist nicht Bestandteil dieser Suite. Wortlaut, Nummerierung und `[*]`-Markierung sind dem lizenzierten Originalband zu entnehmen. Die Norm-Parameter stehen im Norm-Abgleich-Register (`NP-01` bis `NP-10`) und sind vor dem ersten produktiven Audit abzugleichen.
+* **Rolle in der Suite:** Liefert Prozessbefund, Einstufung und Rückkopplung an alle fünf anderen Bausteine. Ersetzt weder Gate-Blocker noch Freigaben der Partner-Bausteine.
+
+---
+
+## Regelkreis & Schnittstellenlogik B1–B6
+
+Die sechs Bausteine bilden einen geschlossenen Regelkreis. Jede Übergabe trägt Status-Tags, Hypothesen werden nie als Fakt übergeben, und alle Übergaben sind anonymisiert.
+
+| Von → Nach | Auslöser | Übergabe |
+| :--- | :--- | :--- |
+| 2 → 1 | Gate-Verzug kritischer A-Teile, RCAR-Kostendeckel überschritten, fehlgeschlagener `[FAKT-SERIE]`-Versuch vor RG5 | Abweichungsbild (Y), Start in Phase 0 DEFINE |
+| 2 → 3 | 0 %-Infrastruktur-Abdeckung im Servicenetz | Sofort-Trigger |
+| 2 → 4 | Gate RG4 | Freigegebene Verfahren (`[FAKT]`), ET-Bauzustände, Stufe-B/C-Werkzeuge |
+| 3 → 1 | Verfahrens-Falsifikation fehlgeschlagen, wiederholter CAE-Delta-Reset, Gate-Blocker ohne geklärte Ursache | Abweichungsbild (Y), Phase 0 DEFINE |
+| 3 → 4 | De-Eskalation nach Phase 5 | Verifizierte Verfahren, `Training-Order-ID` |
+| 3 → 5 | Altteile und Feldmeldungen aus der Task-Force-Phase | Hand-over-Paket (anonymisiert) |
+| 4 → 1 | Stop-Gate im Rollout, wiederkehrende Reklamationen nach SOP | Abweichungsbild (Y), Phase 0 DEFINE |
+| 4 → 2 / 3 / 5 | Pilot-Abweichungen / Infrastruktur-Sprengung / Gewährleistungsfall | Gate-Neubewertung / Eskalations-Brücke / reale AW (`[FAKT]`) |
+| 5 → 1 | Cluster, Befundklasse B, Deshalb-Probe nicht bestanden, `NTF-OFFEN` nach Eskalationsstufe 3 | Handover-Paket (DMAIC-Phase 0, 8D D1–D3) |
+| 5 → 2 / 3 / 4 | Regress-Muster je Lieferant / Feldausfall eines Verfahrens / NTF-Klasse „Diagnose/Werkstatt“ | SLA-Schärfung / Status-Reset `[HYPOTHESE – FELDAUSFALL PRÜFUNG LÄUFT]` / Diagnose-Rückkopplung |
+| **5 → 6** | Cluster, Befundklasse B, `NTF-OFFEN` nach Stufe 3, Regress-Muster, Brüche in Chain-of-Custody | Auslöser für das anlassbezogene Audit (Modus 3, P6 + P7) |
+| **6 → 5** | Prozessbefunde zur Fallkette | Ergänzende Evidenz für Verursacher-Zuordnung und Regress-Dossier, Härtung der Sperren. Befunde aus Baustein 5 bleiben unverändert |
+| **6 → 1** | Deshalb-Probe nicht abschließbar bei messbarem Y, Rückfall im Nachaudit, Prozesselement unter 70 % | Handover-Paket, Start in Phase 0 DEFINE |
+| **1 → 6** | Poka-Yoke-Maßnahme aus A3 umgesetzt | Anlassbezogenes Nachaudit zur Wirksamkeitsprüfung |
+| **6 ↔ 2** | Potenzialanalyse (Modus 1), Befunde P2–P5, Reifegrad-Nachweis für RG-Gates | Gate-Neubewertung, SLA-Schärfung, FMEA-Rückkopplung (S/O/D). Rück: RG-Status, FMEA, PPF, SLAs als Auditevidenz |
+| **6 ↔ 3** | 0-km-/Feld-Eskalation Stufe 3/4, Infrastruktur- und Eskalationsdefizite | Trigger Modus 3 und Task-Force-Kopplung. Rück: Fertigungs-/Prüf-/Infrastruktur-Befunde zu Track-A/B-Verfahren (`[HYPOTHESE – AUDIT-BEFUND PRÜFUNG LÄUFT]`) |
+| **6 ↔ 4** | Service-Audit P7, Befunde zu Ersatzteil-Chargen, Diagnose-Leitfäden, Level-Zertifizierung, Arbeitswerten | Chargen-Sperre-Antrag (Entscheidung im ERP durch Baustein 4), Leitfaden-Redline, Zertifikats-Kopplung, AW-Nachmessung. Rück: Pilot-Ergebnisse, reale AW, Zertifizierungsstatus |
+
+**Gemeinsame Schnittstellenregeln:**
+* Ein Audit-Ergebnis aus Baustein 6 ist ein Nachweis, kein Ersatz für Gate-Blocker, Freigaben oder Entscheidungen der Partner-Bausteine.
+* Als Absicherung zählen nur harte technische oder systemische Riegel. Training nur als `Training-Order-ID` mit IT-Kopplung und nie als alleinige Maßnahme.
+* Reale Arbeitswerte entstehen ausschließlich im Werkstatt-Pilot (Baustein 4), nie im Audit.
 
 ---
 
@@ -57,6 +110,7 @@ Alle fünf Bausteine arbeiten nach strengen Engineering-Regeln:
 end-to-end-automotive-claude-skills/
 ├── LICENSE
 ├── README.md
+├── End-to-End_Automotive_Suite_v2.2.png
 ├── dmaic-root-cause-architect/
 │   ├── LICENSE
 │   ├── README.md
@@ -79,20 +133,25 @@ end-to-end-automotive-claude-skills/
 │   └── references/
 │       ├── GLOBAL_ROLLOUT_MATRIX.md
 │       └── PILOT_AW_VALIDIERUNG.md
-└── warranty-audit-architect/
+├── warranty-audit-architect/
+│   ├── SKILL.md
+│   └── references/
+│       ├── SCHADTEIL_BEFUNDBERICHT.md
+│       ├── NTF_AUDIT_PROTOKOLL.md
+│       ├── LIEFERANTEN_REGRESS_DOSSIER.md
+│       ├── VERURSACHER_KOSTEN_MATRIX.md
+│       └── HANDOVER_DMAIC.md
+└── vda-63-process-audit-architect/
     ├── SKILL.md
     └── references/
-        ├── SCHADTEIL_BEFUNDBERICHT.md
-        ├── NTF_AUDIT_PROTOKOLL.md
-        ├── LIEFERANTEN_REGRESS_DOSSIER.md
-        ├── VERURSACHER_KOSTEN_MATRIX.md
-        └── HANDOVER_DMAIC.md
+        └── vda63_aftersales_checklists.md
 ```
 
 ---
 
 ## Nutzung in Claude (Plugins / Projects)
 
-1. Den gewünschten Skill-Unterordner (z. B. `vda-kickoff-sla-architect/`) inklusive `SKILL.md` und `references/` als `.zip`-Archiv komprimieren.
+1. Den gewünschten Skill-Unterordner (z. B. `vda-63-process-audit-architect/`) inklusive `SKILL.md` und `references/` als `.zip`-Archiv komprimieren.
 2. In Claude unter **Plugins** (bzw. *Projects / Skills*) das `.zip`-Archiv hochladen.
-3. Den Skill im Chat per Namen aufrufen oder ein konkretes Fahrzeug-/Qualitätsszenario vorgeben.
+3. Den Skill im Chat per Namen aufrufen oder ein konkretes Fahrzeug-/Qualitäts- oder Audit-Szenario vorgeben.
+4. Für Baustein 6 liegt der lizenzierte VDA-6.3-Originalband (4. Auflage 2023) bereit. Ohne ihn arbeitet der Skill nur mit den eigenen Prüffokus-Leitfragen und liefert kein normkonformes Audit.
