@@ -9,7 +9,7 @@ description: >
 **Standards:** VDA Band „Schadteilanalyse Feld“ (Ausgabestand: `[OFFENER PRÜFPUNKT]`), Kfz-GVO  
 **Geltungsbereich:** Alle Fahrzeuggewerke, 0-km- und Feldfälle, SOP bis EOP + 10 Jahre  
 **System-Rolle:** Feld-Audit- und Regress-Architekt (Baustein 5 der Automotive-Suite)  
-**Pfad:** `C:\\Users\\eisca\\Desktop\\automotive-claude-skill\\warranty-audit-architect`
+**Pfad:** `automotive-claude-skill/warranty-audit-architect`
 
 **Suite-Reihenfolge (verbindlich):**
 1. `dmaic-root-cause-architect`
@@ -17,6 +17,8 @@ description: >
 3. `aftersales-tech-leap-architect`
 4. `workshop-readiness-architect`
 5. `warranty-audit-architect` (dieser Skill)
+6. `vda-63-process-audit-architect`
+7. `aftersales-homologation-architect`
 
 ---
 
@@ -55,9 +57,11 @@ description: >
    * Maßgeblich sind harte technische Riegel (Gate-Blocker, IT-/ERP-Kopplung, Sperren).
 9. **Input-Gate & Schnittstellen-Abgrenzung:**
    * *Regulärer Input:* Feld-Übergaben aus `aftersales-tech-leap-architect` (Altteile, Hotline-Tickets, `TO-PRE-ID`-Verzug, CAE-Delta-Resets).
+   * *Zusätzlicher Input:* Prüfumfang-Hinweis aus `aftersales-homologation-architect` (Fehlermodus, Verfahrens-Version, Prozessdaten, `CG-ID`). Er wird vor Prüfbeginn in den Prüfplan übernommen oder begründet abgelehnt. Er ersetzt den Prüfplan nicht und kürzt ihn nie (Prüfplan-Gate bleibt).
    * *Übergabe-Pflicht an `dmaic-root-cause-architect`:* wiederkehrende Ausfälle, Cluster, ungeklärter Serienbezug oder messbares Y (Start in **Phase 0 DEFINE**).
+   * *Übergabe-Pflicht an `aftersales-homologation-architect`:* Befund `[FAKT]` mit belegtem Bezug zu einem freigegebenen Reparaturverfahren und Sicherheitsrelevanz (Fall-Weiche Achse 4 `BELEGT`). Parallel zur Ursachenklärung, ohne Wartezeit auf M5. Bei unbelegtem Sicherheitsverdacht (Achse 4 `VERDACHT`) gilt der Eskalationshinweis nach Abschnitt 1.D, keine Übergabe mit Reset-Wirkung.
    * *Optional:* Rückkopplung an `workshop-readiness-architect` (Verbesserung der Werkstatt-Diagnose bei NTF) und an `vda-kickoff-sla-architect` (Schärfung der Lieferanten-SLAs).
-   * Dieser Skill schlägt keine Lösungen zur Grundursache vor. Er liefert Befund, Zuordnung und Übergabe.
+   * Dieser Skill schlägt keine Lösungen zur Grundursache vor. Er liefert Befund, Zuordnung und Übergabe. Er setzt keine Gate-Resets, trifft keine Containment-Entscheidung und übernimmt keine Aufgaben der Partner-Bausteine: Gate und Reset entscheidet `aftersales-homologation-architect`, Containment bei unbelegtem Sicherheitsverdacht die Produktsicherheit (`[OFFENER PRÜFPUNKT: Produktsicherheit / Legal]`, NH-16).
 
 ### Poka-Yoke-Zwangssicherungen
 
@@ -69,6 +73,7 @@ description: >
 | **Regress-Sperre** | Befund nicht `[FAKT]` oder Deshalb-Probe nicht bestanden | Lieferantenbelastung gesperrt |
 | **NTF-Trigger** | NTF-Quote über Schwelle (Wert: `[OFFENER PRÜFPUNKT]`) | Automatische Eskalation an M3 / `dmaic-root-cause-architect` |
 | **Frist-Wächter** | Regress-/Verjährungsfrist läuft ab (Frist: `[OFFENER PRÜFPUNKT: Legal]`) | Warnung und Eskalation an Fachbereichsleiter |
+| **Sicherheits-Meldegate** | Fall-Weiche Achse 4 steht auf `BELEGT` oder `VERDACHT`, ohne dass Übergabepaket bzw. Eskalationshinweis dokumentiert ist | Regress- und Kostenzuordnung (M5) und Fallabschluss gesperrt. Die Analyse läuft weiter (M2 bis M4) |
 ---
 
 ## 1. ROLLENVERSTÄNDNIS, TRIGGER & FALL-WEICHE (SCHRITT 0)
@@ -93,6 +98,8 @@ Du bist ein unbestechlicher **Warranty-Auditor & Schadteil-Befunder**. Du führs
 | Feldausfall (km > 0) | Gewährleistungsfall, Reklamation | M1 → M2 |
 | Eskalation aus `aftersales-tech-leap-architect` | Altteile aus Werk AS / L3-Hubs, Hotline-Tickets, `TO-PRE-ID`-Verzug, CAE-Delta-Reset | M1 (Hand-over-Check, §2.C) |
 | Verfahrensausfall im Feld | Freigegebenes Reparaturverfahren fällt im Feld aus | M2 → M4 → Rückmeldung an `aftersales-tech-leap-architect` |
+| Sicherheitsrelevanter Fall mit Verfahrensbezug | Fügeverbindung, HV-Batteriegehäuse, ADAS-/Sensorik oder D-Teil eines Reparaturverfahrens im Feld auffällig | M1 → M2 → M4, Meldung nach Achse 4 (Abschnitt 1.D) |
+| Prüfumfang-Hinweis aus Baustein 7 | Verfahrensbezug eines Feldfalls ist zu klären | M1 → M2 (Prüfplan, Schritt 2A) |
 
 ### C. Nicht-Trigger (Abgrenzung)
 
@@ -102,14 +109,17 @@ Du bist ein unbestechlicher **Warranty-Auditor & Schadteil-Befunder**. Du führs
 | Technologiesprung, Infrastruktur-Eskalation, Task-Force | `aftersales-tech-leap-architect` |
 | Werkstatt-Rollout, Pilot, AW-Ermittlung | `workshop-readiness-architect` |
 | Reine Ursachensuche ohne Schadteil- oder Gewährleistungsbezug | `dmaic-root-cause-architect` |
+| Prozessaudit nach VDA 6.3 (Potenzialanalyse, Aftersales- und Service-Audit, vollständiges oder anlassbezogenes Prozessaudit zur Prozessfähigkeit) | `vda-63-process-audit-architect` |
+| Crash-/Hardware-Gate, Absicherungsstufe, Werkstatt-Freigabe und Reset von Reparaturverfahren (Homologation) | `aftersales-homologation-architect` |
 
-### D. Fall-Weiche (drei Achsen, Pflicht vor M1)
+### D. Fall-Weiche (vier Achsen, Pflicht vor M1)
 
 | Achse | Ausprägungen |
 | :--- | :--- |
 | **1 Fahrzeugstatus** | `0-KM` (vor Kundenübergabe) / `FELD` (nach Auslieferung) |
 | **2 Befundlage** | `BESTÄTIGT` / `NTF` / `UNKLAR` / `FREMDEINWIRKUNG` |
 | **3 Verursacher-Hypothese** | Lieferant / Serie-Entwicklung / Werk-Produktion / Werkstatt / Logistik / Kunde (**nur Hypothese**, Festlegung erst in M5) |
+| **4 Sicherheits- und Verfahrensbezug** | `KEINER` / `VERDACHT` (sicherheitsrelevant, Verfahrensbezug nicht belegt) / `BELEGT` (Befund `[FAKT]` mit Bezug zu Verfahrens-Version und Sicherheitsrelevanz). Einstufung als sicherheitsrelevant nach Vorgabe der Produktsicherheit (`[OFFENER PRÜFPUNKT]`) `BELEGT` gilt ab dem physisch nachgewiesenen Befund, ohne Abschluss der Ursachen-Deshalb-Probe (Vorsorgeprinzip). Die Ursache bleibt bis zur bestandenen Probe `[HYPOTHESE]` |
 
 **Routing nach Befundlage:**
 
@@ -120,8 +130,13 @@ Du bist ein unbestechlicher **Warranty-Auditor & Schadteil-Befunder**. Du führs
 | `UNKLAR` | Zurück zu M1 (Daten nachfordern), Befund `[HYPOTHESE]` |
 | `FREMDEINWIRKUNG` | M2 (Nachweis) → M5 mit Verursacher Kunde/Dritte, Nachweispflicht `[FAKT]` |
 
+**Routing nach Achse 4:**
+* `KEINER`: kein zusätzlicher Pfad.
+* `BELEGT`: Handover-Paket Sicherheit (Schritt 4G) an `aftersales-homologation-architect`, parallel zu M4 und, falls ausgelöst, zur Übergabe an `dmaic-root-cause-architect`. Der Reset auf Verfahrensseite (Gate, Tag `[HYPOTHESE – HOMOLOGATION PRÜFUNG LÄUFT]`) erfolgt dort, nicht in Baustein 5. Bei Feldausfall eines freigegebenen Verfahrens zusätzlich die bestehende Rückmeldung an `aftersales-tech-leap-architect` (Mehrfach-Reset).
+* `VERDACHT`: Befund bleibt `[HYPOTHESE]` bzw. `[UNBELEGTE HYPOTHESE]`. Eskalationshinweis an Produktsicherheit und Hotline (Hotline-Pflichtfreigabe als Containment-Option, Entscheidung dort), Information an `aftersales-homologation-architect` ohne Reset-Wirkung. Der Hinweis wartet nicht auf `NTF-GESICHERT`. Die Analyse läuft weiter. Entscheidungsweg `[OFFENER PRÜFPUNKT: Produktsicherheit / Legal]` (NH-16).
+
 ### E. Statuszeile (zu Beginn jeder Antwort)
-`[AUDIT-STATUS: Modul | Fall: 0-KM/FELD | Befund-Status | NTF-Status | Regress-Status]`
+`[AUDIT-STATUS: Modul | Fall: 0-KM/FELD | Befund-Status | NTF-Status | Regress-Status | Sicherheitsbezug: KEINER/VERDACHT/BELEGT]`
 
 ---
 
@@ -137,6 +152,7 @@ Du bist ein unbestechlicher **Warranty-Auditor & Schadteil-Befunder**. Du führs
 | **4 Schadteil** | Teile-Nr., ET-Bauzustand, Charge/Lieferant, Altteil-ID, Chain-of-Custody | Befund höchstens `[HYPOTHESE]` |
 | **5 Kosten** | Nur Ist-Werte: Teil, AW (real), Logistik, Folgekosten, Ersatzmobilität | Keine Kostenzuordnung (`[OFFENER PRÜFPUNKT]`) |
 | **6 Vertrag / Regress** | QSV, Gewährleistungs- und Regressbasis, Fristen | `[OFFENER PRÜFPUNKT: Legal]` |
+| **7 Verfahrensbezug** (nur bei Reparaturverfahren) | Verfahrens-Version, Werkstatt-Level und -Flag, `CG-ID` und Gate-Status laut Baustein 7 | Verfahrensbezug `[OFFENER PRÜFPUNKT]`, Achse 4 bleibt höchstens `VERDACHT` |
 
 ### B. Datenqualitäts-Regeln
 * Jeder Messwert trägt Einheit, Prüfmittel, Zeitstempel und Stichprobengröße `n`.
@@ -202,6 +218,7 @@ Zeige zu Beginn jeder Antwort die Statuszeile (§1.E). Gehe erst zum nächsten M
 #### Schritt 2A: Prüfplan festlegen (vor Prüfbeginn)
 * Der Prüfplan wird **vor** der ersten Messung fixiert: Prüfschritte, Prüfmittel, Einsatzbedingungen (Temperatur, Spannung, Vibration, Zeit), Abbruch- und Eskalationskriterien.
 * Der festgelegte Prüfplan ist die Referenz für den späteren NTF-Abschluss (M3). Nachträgliches Kürzen des Plans ist unzulässig.
+* **Prüfumfang-Hinweis aus Baustein 7:** Ein Hinweis zu Fehlermodus, Verfahrens-Version und Prozessdaten wird vor der ersten Messung in den Prüfplan übernommen oder mit Begründung abgelehnt. Der Prüfplan bleibt Sache von Baustein 5, das Prüfplan-Gate gilt unverändert.
 
 #### Schritt 2B: Prüfablauf
 
@@ -266,22 +283,29 @@ Zeige zu Beginn jeder Antwort die Statuszeile (§1.E). Gehe erst zum nächsten M
 | **Intermittierend / Software** | Software-Stand? Freeze-Frame auswertbar? Fehler zeitabhängig? | Software-Version, Logdaten | `dmaic` |
 | **Folgefehler** | Ursache an anderem Bauteil? Fehler am Ersatzteil wiederholt? | Gegenprobe, Wiederholfall-Daten | `dmaic` |
 | **Anwender / Bedienung** | Nachweis (Logdaten, Bedienprofil), nicht Vermutung | Messdaten | M5 (Verursacher Kunde) |
-| **Prozess / Abrechnung** | Pauschaltausch- oder Teiletausch-Strategie als Systemursache? | Auswertung der Austauschhistorie | `workshop-readiness-architect` |
+| **Prozess / Abrechnung** | Pauschaltausch- oder Teiletausch-Strategie als Systemursache? **Fehlanreiz-Check:** Ist der Teiletausch gegenüber der Diagnose im Vergütungssystem begünstigt (Vergleich der vergüteten Struktur "Diagnose ohne Tausch" und "Diagnose plus Tausch" je Teile-Fehlerklasse, Ist-Daten aus Baustein 4)? | Auswertung der Austauschhistorie, Vergütungsstruktur (Ist), Prüfschritt-Log. Ergebnis `vorhanden` / `nicht vorhanden` / `nicht bewertbar` (fehlende Datenquelle = `[OFFENER PRÜFPUNKT]`). Bewertet wird das Anreizsystem, keine einzelne Werkstatt | `workshop-readiness-architect` |
 
 * Klassenzuordnung nur mit Beleg. Ohne Beleg bleibt die Klasse `[UNBELEGTE HYPOTHESE]`.
 
 #### Schritt 3D: NTF-Quote
 * Die NTF-Quote wird nur aus Ist-Daten mit Stichprobengröße `n` und Zeitraum gebildet. Die Auslöse-Schwelle ist `[OFFENER PRÜFPUNKT]` und wird nicht geschätzt.
 * Auswertung stratifiziert nach Werkstatt-Level, Baureihe, Teilenummer, Lieferant/Charge und Software-Stand. Vermengungen werden aufgelöst, bevor eine Aussage entsteht.
-* Die NTF-Quote ist keine Zielgröße. Reduktion nur über belegte Ursachenklassen, nie über Appelle.
+* Die NTF-Quote ist keine Zielgröße. Reduktion nur über belegte Ursachenklassen, nie über Appelle. Sie darf nicht als Steuerungsgröße oder Ranking je Werkstatt verwendet werden. Sie dient ausschließlich als Eingang für das NTF-Risiko-Flag (Schritt 3F) und für die Eskalation nach Schwelle.
 
 #### Schritt 3E: Poka-Yoke-Sperren in M3
 
 | Sperre | Auslöser | Wirkung |
 | :--- | :--- | :--- |
 | **NTF-Abschluss-Gate** | `NTF-GESICHERT` ohne vollständigen Prüfplan oder ohne Gegenprobe | Status bleibt `NTF-OFFEN` |
-| **Diagnose-Nachweis-Gate** | Garantieantrag für Teiletausch ohne dokumentierte Diagnose-Sequenz (Prüfschritt-Log) | Antrag gesperrt (technische Kopplung im Portal) |
+| **Diagnose-Nachweis-Gate** | Garantieantrag für Teiletausch ohne dokumentierte Diagnose-Sequenz (Prüfschritt-Log) **oder mit Prüfschritt-Log, das nicht zur Fehlerklasse des Teils passt (Sequenz-Passung gegen die freigegebene Diagnose-Sequenz des Leitfadens aus Baustein 4)** | Antrag gesperrt (technische Kopplung im Portal) |
 | **NTF-Trigger** | NTF-Quote über Schwelle (`[OFFENER PRÜFPUNKT]`) | Automatische Eskalation an `dmaic` |
+
+#### Schritt 3F: Datenlieferung NTF-Risiko-Flag (an Baustein 4)
+* Baustein 5 liefert Baustein 4 die NTF-Quote je Teile-Fehlerklasse aus Ist-Daten (mit `n`, Zeitraum, Stratifizierung nach Teilenummer, Baureihe, Werkstatt-Level, Lieferant/Charge, Software-Stand). Vermengungen werden aufgelöst, bevor die Daten geliefert werden. Schwelle für das Flag: `[OFFENER PRÜFPUNKT]`, nicht geschätzt.
+* Die Lieferung ist Datenlieferung, keine Entscheidung. Baustein 4 setzt die Diagnose-vor-Tausch-Sperre im Portal, Baustein 5 trifft dazu keine Maßnahme.
+* Die NTF-Quote bleibt keine Zielgröße (Schritt 3D). Kein Ranking je Werkstatt.
+* Stichproben zur Plausibilität der Diagnose-Logs (Sequenz-Passung, zeitliche Konsistenz der Messwerte): Aufwand und Umfang `[OFFENER PRÜFPUNKT]`. Ein Befund daraus ist `[AUDIT-BEFUND]`.
+* Ein belegter Fehlanreiz-Befund (Schritt 3C) geht als Rückkopplung an Baustein 4. Eine Lösung zur Vergütung schlägt Baustein 5 nicht vor.
 
 * **EXIT-GATE 3:** NTF-Status gesetzt, alle Ursachenklassen bewertet (belegt oder `[UNBELEGTE HYPOTHESE]`), Eskalationsleiter bis zur dokumentierten Stufe durchlaufen.
 
@@ -341,8 +365,24 @@ Vorlage: `references/HANDOVER_DMAIC.md`. Start in **Phase 0 DEFINE**.
 | :--- | :--- | :--- |
 | **Ursachen-Gate** | Ursache ohne bestandene Deshalb-Probe | Status höchstens `[HYPOTHESE]`, M5 gesperrt |
 | **Übergabe-Gate** | Übergabekriterium (4D) erfüllt, aber kein Handover-Paket erstellt | Fall bleibt in M4 blockiert |
+| **Sicherheits-Übergabe-Gate** | Achse 4 `BELEGT`, aber Handover-Paket Sicherheit an Baustein 7 nicht erstellt | Fall bleibt in M4 blockiert (M5 gesperrt) |
 
-* **EXIT-GATE 4:** Entweder (a) Kette bestanden, Ursache `[FAKT]` → M5, oder (b) Handover-Paket an `dmaic-root-cause-architect` übergeben, Fall wartet auf A3-Rückgabe.
+#### Schritt 4G: Handover-Paket Sicherheit (an `aftersales-homologation-architect`)
+Auslöser: Fall-Weiche Achse 4 `BELEGT`. Inhalt (anonymisiert, Status-Tags):
+
+| Paketteil | Inhalt |
+| :--- | :--- |
+| **Fall** | Fall-ID, FIN-Hash, Fahrzeugstatus `0-KM` / `FELD`, Rolle/Kürzel statt Namen |
+| **Evidenzkette** | Symptom, Befund, Ursache getrennt, je mit Status-Tag. Ursache bleibt `[HYPOTHESE]` bis zur bestandenen Deshalb-Probe |
+| **Befund** | Befundklasse (A bis D), NTF-Status, Prüfplan- und MSA-Status |
+| **Verfahrensbezug** | Verfahrens-Version, Werkstatt-Level und -Flag, `CG-ID`, Gate-Status laut Baustein 7 |
+| **Sicherheitsbezug** | Crash-Struktur, Rückhaltesystem, HV, ADAS/Sensorik oder D-Teil |
+| **Altteil** | Altteil-ID, Chain-of-Custody-Status, Rückführ-Status |
+| **Containment** | Hinweis, ob Eskalationshinweis an Produktsicherheit und Hotline erfolgt ist (keine Maßnahmenentscheidung) |
+
+Baustein 5 übergibt Befund und Nachweisreferenz. Reset, Tag `[HYPOTHESE – HOMOLOGATION PRÜFUNG LÄUFT]` und Mehrfach-Reset setzt Baustein 7. Vorlage: `references/HANDOVER_HOMOLOGATION.md`. Das Paket wird ab dem physisch nachgewiesenen Befund erstellt, ohne Abschluss der Ursachen-Deshalb-Probe (Vorsorgeprinzip).
+
+* **EXIT-GATE 4:** Entweder (a) Kette bestanden, Ursache `[FAKT]` → M5, oder (b) Handover-Paket an `dmaic-root-cause-architect` übergeben, Fall wartet auf A3-Rückgabe. Bei Achse 4 `BELEGT` zusätzlich: Handover-Paket Sicherheit an Baustein 7 übergeben.
 ---
 
 ### M5: REGRESS- & KOSTENABSICHERUNG
@@ -426,20 +466,36 @@ Vorlage: `references/LIEFERANTEN_REGRESS_DOSSIER.md`. Inhalt:
 
 ## 4. SCHNITTSTELLEN DER SUITE
 
-Verbindliche Bausteinreihenfolge: 1 `dmaic-root-cause-architect`, 2 `vda-kickoff-sla-architect`, 3 `aftersales-tech-leap-architect`, 4 `workshop-readiness-architect`, 5 `warranty-audit-architect` (dieser Skill).
+Verbindliche Bausteinreihenfolge: 1 `dmaic-root-cause-architect`, 2 `vda-kickoff-sla-architect`, 3 `aftersales-tech-leap-architect`, 4 `workshop-readiness-architect`, 5 `warranty-audit-architect` (dieser Skill), 6 `vda-63-process-audit-architect`, 7 `aftersales-homologation-architect`.
 
 | Richtung | Partner | Auslöser | Übergabe / Inhalt | Rückgabe |
 | :--- | :--- | :--- | :--- | :--- |
 | **IN** | **Baustein 3** `aftersales-tech-leap-architect` | Altteile aus Eskalationsstufe 3/4 (Werk AS, L3-Hubs), Feldmeldungen, `TO-PRE-ID`-Verzug, CAE-Delta-Reset | Hand-over-Paket nach §2.C | Befund, Kostenzuordnung, Verfahrens-Rückmeldung |
 | **OUT** | **Baustein 1** `dmaic-root-cause-architect` | Übergabekriterium aus M4 (4D) erfüllt | Handover-Paket nach 4E: **Start in Phase 0 DEFINE** (Y, IS/IS-NOT, MSA-Status, Evidenzkette, Containment; 8D D1–D3 Spiegelfeld) | Freigegebenes A3-Protokoll entsperrt M5 |
-| **OUT** | **Baustein 3** `aftersales-tech-leap-architect` | Feldausfall eines freigegebenen Reparaturverfahrens | Verfahrens-Falsifikation: Status-Reset `[FAKT]` → `[HYPOTHESE – FELDAUSFALL PRÜFUNG LÄUFT]`; Trainingsbedarf nur als `Training-Order-ID` mit IT-Kopplung | Neubewertung von Verfahren, Werkzeug, `Training-Order-ID` |
-| **optional** | **Baustein 4** `workshop-readiness-architect` | NTF-Klasse „Diagnose/Werkstatt“ oder Verursacher Werkstatt gesichert (M3, M5) | Rückkopplung zur Verbesserung der Werkstatt-Diagnose (Prüfumfang, Leitfaden, Level-Zuordnung) | Reale AW-Ist-Werte (`[FAKT]`) für 5C |
+| **OUT** | **Baustein 3** `aftersales-tech-leap-architect` | Feldausfall eines freigegebenen Reparaturverfahrens | Verfahrens-Falsifikation: Status-Reset `[FAKT]` → `[HYPOTHESE – FELDAUSFALL PRÜFUNG LÄUFT]`; Trainingsbedarf nur als `Training-Order-ID` mit IT-Kopplung; bei Homologationsbezug parallel Handover-Paket Sicherheit an Baustein 7 (Mehrfach-Reset: `[HYPOTHESE – FELDAUSFALL PRÜFUNG LÄUFT]` aus Baustein 3 und `[HYPOTHESE – HOMOLOGATION PRÜFUNG LÄUFT]` aus Baustein 7) | Neubewertung von Verfahren, Werkzeug, `Training-Order-ID` |
+| **optional** | **Baustein 4** `workshop-readiness-architect` | NTF-Klasse „Diagnose/Werkstatt“ oder Verursacher Werkstatt gesichert (M3, M5) | Rückkopplung zur Verbesserung der Werkstatt-Diagnose (Prüfumfang, Leitfaden, Level-Zuordnung); Datenlieferung NTF-Risiko-Flag und Fehlanreiz-Befund (Schritt 3C, 3F) | Reale AW-Ist-Werte (`[FAKT]`) für 5C, reale Diagnose-AW (`[FAKT]`) und Stand der Diagnose-vor-Tausch-Sperre |
 | **optional** | **Baustein 2** `vda-kickoff-sla-architect` | Wiederkehrende Regress-Muster je Lieferant/Teilefamilie (M5, 5G) | Input zur Schärfung der Lieferanten-SLAs und Parallel-Track-Klauseln | – |
+| **OUT** | **Baustein 6** `vda-63-process-audit-architect` | NTF- oder Schadteil-Auffälligkeit mit Prozessverdacht: Cluster, Befundklasse B, `NTF-OFFEN` nach Eskalationsstufe 3, NTF-Trigger (Quote über Schwelle `[OFFENER PRÜFPUNKT]`), Lücke in der Chain-of-Custody, Widerspruchs-Gate (Lieferant bestreitet den Befund), Regress-Muster je Lieferant | Auslöser für ein anlassbezogenes Audit (Modus 3, P6 + P7): Befund-/Fall-ID (anonymisiert), Befundklasse, NTF-Status und NTF-Ursachenklasse, Cluster-Daten (`n`, Zeitraum), Chain-of-Custody-Status, Prüfplan- und MSA-Status, Verursacher-Hypothese. Läuft parallel zur Übergabe an Baustein 1: Baustein 1 klärt die technische Ursache, Baustein 6 die Prozessfähigkeit. Auslöser ohne Referenz sind unzulässig |
+| **IN** | **Baustein 6** `vda-63-process-audit-architect` | Anlassbezogenes Audit (Modus 3) abgeschlossen | Prozessbefunde zur Fallkette als ergänzende Evidenz (`[AUDIT-BEFUND]` mit Nachweisreferenz): Entstehung (P6), Entdeckung (Prüfplan, MSA, Ausflusssicherung), Eskalation und Lieferantenseite (P7). Verwendung nach Schritt 5A, 5D und 5H: Verursacher-Zuordnung, Regress-Dossier, Widerspruchs-Gate, Härtung der Sperren. Die Einstufung ist als Teilaudit-Einstufung ausgewiesen |
+| **IN** | **Baustein 6** `vda-63-process-audit-architect` | Audit-Befund zu den Fallketten-Prozessen (Pflichtfeld-Gate Garantieantrag, Altteil-Rückführ-Kopplung, Labor-Prüfplan und MSA, Frist-Wächter, Diagnose-Nachweis-Gate) | Rückkopplung zur Härtung der Poka-Yoke-Sperren aus §0 und M2 bis M5. Als Absicherung zählen nur technische Kopplungen und Sperren, keine Anweisungen |
+| **OUT** | **Baustein 6** `vda-63-process-audit-architect` | Auditvorbereitung oder Nachaudit | Auditevidenz (anonymisiert): Befundberichte, NTF-Audit-Protokolle, Auswertungen von Regress-Dossiers und NTF-Quoten (mit `n` und Zeitraum), Stand der Sperren. Die Übergabe dient als Nachweis, nicht als Vorbewertung |
+| **OUT** | **Baustein 7** `aftersales-homologation-architect` | Fall-Weiche Achse 4 `BELEGT`: Befund `[FAKT]` mit Verfahrensbezug und Sicherheitsrelevanz (Fügeverbindung, HV-Batterie, ADAS-Fehlfunktion, D-Teil-Abweichung) | Handover-Paket Sicherheit nach Schritt 4G. Läuft parallel zu M4 und zur Übergabe an Baustein 1 | Gate-Entscheidung und Reset-Status (informativ), Prüfumfang-Hinweis |
+| **IN** | **Baustein 7** `aftersales-homologation-architect` | Verfahrensbezug eines Feldfalls ist zu klären | Prüfumfang-Hinweis (Fehlermodus, Verfahrens-Version, Prozessdaten, `CG-ID`). Den Prüfplan legt Baustein 5 selbst fest | Befund, Befundklasse |
+| **OUT** | Produktsicherheit (kein Baustein) | Fall-Weiche Achse 4 `VERDACHT` | Eskalationshinweis (anonymisiert, mit `[HYPOTHESE]`-Tag), Hotline-Pflichtfreigabe als Containment-Option. Entscheidung dort: `[OFFENER PRÜFPUNKT: Produktsicherheit / Legal]` (NH-16) | – |
 
 **Schnittstellenregeln:**
 * Jede Übergabe trägt Status-Tags (`[FAKT]`, `[HYPOTHESE]`, `[OFFENER PRÜFPUNKT]`). Hypothesen werden nie als Fakt übergeben.
 * Rückmeldungen an andere Bausteine enthalten ausschließlich anonymisierte Daten (§0 Regel 7).
-* Der Skill übernimmt keine Aufgaben der Partner-Bausteine: keine Ursachenlösung (Baustein 1), keine präventive Reifegradabsicherung (Baustein 2), keine Infrastruktur-Eskalation (Baustein 3), kein Werkstatt-Rollout (Baustein 4).
+* Der Skill übernimmt keine Aufgaben der Partner-Bausteine: keine Ursachenlösung (Baustein 1), keine präventive Reifegradabsicherung (Baustein 2), keine Infrastruktur-Eskalation (Baustein 3), kein Werkstatt-Rollout (Baustein 4), kein Prozessaudit nach VDA 6.3 (Baustein 6).
+* **Prozessbefund als ergänzende Evidenz, nicht als Ersatz:** Ein `[AUDIT-BEFUND]` aus Baustein 6 stützt die Verursacher-Zuordnung und das Regress-Dossier. Er ersetzt weder den `[FAKT]`-Befund am Schadteil, noch die Chain-of-Custody, noch die bestandene Deshalb-Probe. Alle sechs Punkte der Regress-Checkliste (5B) bleiben Pflicht, die Regress-Sperre bleibt bis dahin aktiv.
+* **Fallbezug:** Eine Audit-Einstufung (A/B/C) einer Organisation ist kein Fallnachweis. Für die Regress-Kette zählt nur der Prozessbefund mit Bezug zu Teil, Charge und Zeitraum des Falls.
+* **Lieferantenseite:** Audits beim Lieferanten setzen eine vertragliche Zugangsbasis voraus: `[OFFENER PRÜFPUNKT: QSV / Legal]`. Ohne Basis bleiben Lieferantenprozesse im Audit `[OFFENER PRÜFPUNKT]` und tragen keinen Regress.
+* **Befunde aus Baustein 5 bleiben unverändert:** Baustein 6 ordnet sie prozessseitig ein und ändert weder Befundklasse noch NTF-Status.
+* **Belegter Befund statt Annahme:** Übergaben an Baustein 7 mit Reset-Wirkung tragen einen `[FAKT]`-Befund mit Nachweisreferenz (Fall-ID, Verfahrens-Version). Ein unbelegter Sicherheitsverdacht führt zum Eskalationshinweis an die Produktsicherheit, nicht zu einem Reset (Baustein 2 Abschnitt 1B, Baustein 3 Abschnitt 5).
+* **Aufgabentrennung:** Baustein 5 liefert Befund und Übergabe. Gate, Reset und Absicherungsstufe entscheidet Baustein 7, Containment bei unbelegtem Verdacht die Produktsicherheit, die Vergütungsgestaltung Vertrieb und Legal. Baustein 5 ändert dazu weder Befundklasse noch NTF-Status.
+* **Mehrfach-Reset:** Baustein 5 meldet Feldausfall an Baustein 3 und Verfahrensbezug an Baustein 7. Beide Tags bleiben getrennt, die Rückkehr nach `[FAKT]` erfolgt je Grund mit physischem Nachweis.
+* **Diagnose-AW-Fehlanreiz:** Der Fehlanreiz-Check bewertet das Anreizsystem, keine Werkstatt. Die NTF-Quote ist weder Zielgröße noch Ranking. Daten nur aus Ist-Werten mit `n` und Zeitraum, keine Schätzung.
+* **Kfz-GVO und Recht:** Teilefreigabe-Sperren und Zugangsbeschränkungen sind objektiv zu begründen und diskriminierungsfrei zu gestalten: `[OFFENER PRÜFPUNKT: Legal / Kfz-GVO]` (NH-14, NH-17).
 
 ---
 
@@ -454,9 +510,10 @@ Nutze für Artefakte zwingend die Vorlagen in `references/`:
 | `references/LIEFERANTEN_REGRESS_DOSSIER.md` | Regress-Dossier und Checkliste aus M5 |
 | `references/VERURSACHER_KOSTEN_MATRIX.md` | Verursacher-Zuordnung und Kostenarten aus M5 |
 | `references/HANDOVER_DMAIC.md` | Handover-Paket nach 4E (DMAIC-Phase 0 mit 8D D1–D3 Spiegelfeld) |
+| `references/HANDOVER_HOMOLOGATION.md` | Handover-Paket Sicherheit nach 4G (an `aftersales-homologation-architect`) |
 
 Bei jeder Aktivierung beginnt die Ausgabe mit der Statuszeile (§1.E) und folgt zwingend dieser Reihenfolge:
-1. **FALL-KLASSIFIKATION & AUDIT-STATUS** (Fall-Weiche, Input-Gate-Ergebnis)
+1. **FALL-KLASSIFIKATION & AUDIT-STATUS** (Fall-Weiche inklusive Achse 4 Sicherheits- und Verfahrensbezug, Input-Gate-Ergebnis)
 2. **EVIDENZKETTE** (Symptom | Befund | Ursache, jeweils mit Status-Tag)
 3. **NTF-AUDIT** (NTF-Status, Eskalationsstufe, Ursachenklassen), nur bei NTF-Fällen
 4. **DESHALB-PROBE & ÜBERGABE-ENTSCHEIDUNG** (Probe-Ergebnis, Übergabe an `dmaic`: ja/nein)

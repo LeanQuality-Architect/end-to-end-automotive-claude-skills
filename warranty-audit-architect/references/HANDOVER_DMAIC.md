@@ -96,6 +96,7 @@
 * **Rückgabe von `dmaic-root-cause-architect`:** Freigegebenes A3-Protokoll nach EXIT-GATE 4.
 * **Wirkung:** A3-Protokoll entsperrt die Regress- und Kostenzuordnung in M5 (Verursacher-Matrix und Regress-Dossier). Bis dahin bleibt die Regress-Sperre aktiv.
 * **Rückkopplung bei Verfahrensausfall:** `[ ] aftersales-tech-leap-architect (Status-Reset [FAKT] → [HYPOTHESE – FELDAUSFALL PRÜFUNG LÄUFT])`
+* **Paralleles Paket bei Sicherheits- und Verfahrensbezug (Fall-Weiche Achse 4 `BELEGT`):** `[ ] HANDOVER_HOMOLOGATION.md an aftersales-homologation-architect`. Baustein 1 klärt die technische Ursache, Baustein 7 entscheidet Gate und Reset. Mehrfach-Reset: Beide Tags bleiben getrennt.
 * **`[OFFENER PRÜFPUNKT]`:** `[Liste]`
 
 **Übergabe freigegeben (Rolle: Qualität/Warranty):** `______________________` | **Datum:** `______________________`

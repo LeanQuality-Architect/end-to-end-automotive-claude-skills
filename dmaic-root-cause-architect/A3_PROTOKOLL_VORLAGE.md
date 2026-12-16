@@ -23,7 +23,7 @@
   2. **Why 2:** [Zwischenursache]
   3. **Why 3:** [System-/Prozesslücke]
   4. **Why 4:** [Steuerungs-/Wartungsdefizit]
-  5. **Why 5 (Systemische Grundursache $Root Cause\ X$):** [Lösungsfreie Beschreibung des Systemzustands]
+  5. **Why 5 (Systemische Grundursache $Root Cause X$):** [Lösungsfreie Beschreibung des Systemzustands]
 * **Logik- & Falsifikationstestat:**
   * *Rückwärtsprüfung ("Deshalb"):* [Bestätigt]
   * *Gegenbeweis (Falsifikation):* [Nachweis, dass $Y$ bei Abstellen von $X$ verschwindet]
@@ -57,6 +57,6 @@
 | **S (Bedeutung)** | [1–10] | [unverändert] | [Keine Konstruktionsänderung am Produkt/Ergebnis] |
 | **O (Auftreten)** | [1–10] | [1–10] | [Beleg durch Wirksamkeitsmessung unter aktiven Stressbedingungen] |
 | **D (Entdeckung)** | [1–10] | [1–10] | [Beleg durch Poka-Yoke-Zwangsführung & geschlossene Durchlasspfade] |
-| **RPZ ($S \times O \times D$)** | [Alt] | [Neu] | [Risikoreduktion in %] |
+| **RPZ ($S × O × D$)** | [Alt] | [Neu] | [Risikoreduktion in %] |
 
 * **Status:** `[Gates 0–4 verifiziert | Umsetzung abgeschlossen | Wirksamkeitsnachweis dokumentiert]`

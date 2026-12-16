@@ -51,10 +51,11 @@
 | **Intermittierend / Software** | Software-Stand? Freeze-Frame auswertbar? Fehler zeitabhängig? | Software-Version, Logdaten: `[…]` | `[FAKT / UNBELEGTE HYPOTHESE]` | `dmaic-root-cause-architect` |
 | **Folgefehler** | Ursache an anderem Bauteil? Fehler am Ersatzteil wiederholt? | Gegenprobe, Wiederholfall-Daten: `[…]` | `[FAKT / UNBELEGTE HYPOTHESE]` | `dmaic-root-cause-architect` |
 | **Anwender / Bedienung** | Nachweis durch Logdaten oder Bedienprofil, nicht Vermutung | Messdaten: `[…]` | `[FAKT / UNBELEGTE HYPOTHESE]` | M5 (Verursacher Kunde) |
-| **Prozess / Abrechnung** | Pauschaltausch- oder Teiletausch-Strategie als Systemursache? | Auswertung Austauschhistorie: `[…]` | `[FAKT / UNBELEGTE HYPOTHESE]` | `workshop-readiness-architect` |
+| **Prozess / Abrechnung** | Pauschaltausch- oder Teiletausch-Strategie als Systemursache? **Fehlanreiz-Check:** Teiletausch gegenüber Diagnose im Vergütungssystem begünstigt (Vergleich der vergüteten Struktur „Diagnose ohne Tausch“ und „Diagnose plus Tausch“ je Teile-Fehlerklasse, Ist-Daten aus Baustein 4)? | Austauschhistorie, Vergütungsstruktur (Ist), Prüfschritt-Log: `[…]` | `[FAKT / UNBELEGTE HYPOTHESE]` | `workshop-readiness-architect` |
 
 * Klassenzuordnung nur mit Beleg. Ohne Beleg bleibt die Klasse `[UNBELEGTE HYPOTHESE]`.
 * Floskel-Verbot (§0, M4 4C): „Bedienfehler“, „Unachtsamkeit“, „Schulung nötig“ sind keine Ursachen.
+* **Fehlanreiz-Check, Ergebnis:** `[ ] vorhanden` | `[ ] nicht vorhanden` | `[ ] nicht bewertbar` (fehlende Datenquelle = `[OFFENER PRÜFPUNKT]`). Bewertet wird das Anreizsystem, keine einzelne Werkstatt.
 
 ---
 
@@ -71,7 +72,20 @@
 
 * **Auslöse-Schwelle NTF-Trigger:** `[OFFENER PRÜFPUNKT]` (nicht schätzen).
 * **NTF-Trigger ausgelöst:** `[ ] ja → Eskalation an dmaic-root-cause-architect` | `[ ] nein`
-* Die NTF-Quote ist keine Zielgröße. Reduktion nur über belegte Ursachenklassen.
+* Die NTF-Quote ist keine Zielgröße. Reduktion nur über belegte Ursachenklassen. Kein Ranking und keine Steuerungsgröße je Werkstatt.
+
+---
+
+## 5A. DATENLIEFERUNG NTF-RISIKO-FLAG (SCHRITT 3F, AN BAUSTEIN 4)
+
+| Teile-Fehlerklasse | NTF-Quote (Ist) | `n` | Zeitraum | Stratifizierung aufgelöst (Level, Software-Stand, Charge) |
+| :--- | :--- | :--- | :--- | :--- |
+| `[…]` | `[…]` | `[n]` | `[von–bis]` | `[ ] ja / [ ] offen` |
+
+* **Schwelle für das Flag:** `[OFFENER PRÜFPUNKT]` (nicht schätzen).
+* Datenlieferung, keine Entscheidung: Die Diagnose-vor-Tausch-Sperre im Portal setzt Baustein 4.
+* **Stichprobe Diagnose-Log-Plausibilität** (Sequenz-Passung, zeitliche Konsistenz der Messwerte): Umfang `[OFFENER PRÜFPUNKT]`. Ein Befund daraus ist `[AUDIT-BEFUND]`.
+* **Fehlanreiz-Befund belegt:** `[ ] ja → Rückkopplung an Baustein 4` | `[ ] nein`. Eine Lösung zur Vergütung wird nicht vorgeschlagen.
 
 ---
 
@@ -80,7 +94,7 @@
 | Sperre | Auslöser | Status |
 | :--- | :--- | :--- |
 | **NTF-Abschluss-Gate** | `NTF-GESICHERT` ohne vollständigen Prüfplan oder ohne Gegenprobe | `[ ] aktiv / [ ] nicht ausgelöst` |
-| **Diagnose-Nachweis-Gate** | Garantieantrag für Teiletausch ohne dokumentierte Diagnose-Sequenz (Prüfschritt-Log) | `[ ] aktiv / [ ] nicht ausgelöst` |
+| **Diagnose-Nachweis-Gate** | Garantieantrag für Teiletausch ohne dokumentierte Diagnose-Sequenz (Prüfschritt-Log) oder mit Prüfschritt-Log, das nicht zur Fehlerklasse des Teils passt (Sequenz-Passung gegen die freigegebene Diagnose-Sequenz aus Baustein 4) | `[ ] aktiv / [ ] nicht ausgelöst` |
 | **NTF-Trigger** | NTF-Quote über Schwelle | `[ ] aktiv / [ ] nicht ausgelöst` |
 
 ---
@@ -88,7 +102,7 @@
 ## 7. WEITERFÜHRUNG & FREIGABE
 
 * **Weiter zu:** `[ ] M2 (NTF-REPRODUZIERT)` | `[ ] M4 (NTF-GESICHERT, Ursachenklasse belegt)` | `[ ] Handover an dmaic-root-cause-architect (HANDOVER_DMAIC.md)`
-* **Optionale Rückkopplung:** `[ ] workshop-readiness-architect (Diagnose)` | `[ ] aftersales-tech-leap-architect (TO-PRE-ID-Verzug)`
+* **Optionale Rückkopplung:** `[ ] workshop-readiness-architect (Diagnose, Datenlieferung NTF-Risiko-Flag, Fehlanreiz-Befund)` | `[ ] aftersales-tech-leap-architect (TO-PRE-ID-Verzug)`
 * **`[OFFENER PRÜFPUNKT]`:** `[Liste]`
 
 **Freigabe (Rolle: Labor-/Analyseleitung):** `______________________` | **Datum:** `______________________`

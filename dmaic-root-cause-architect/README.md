@@ -1,7 +1,7 @@
 # DMAIC Root-Cause Architect (Claude Skill – Baustein 1)
 
-- **Lokales Verzeichnis:** `C:\Users\eisca\Desktop\KI_dmaic_root_cause_architect_skill\dmaic-root-cause-architect`
-- **Stand:** 26.11.2026
+- **Verzeichnis (repo-relativ):** `automotive-claude-skill/dmaic-root-cause-architect`
+- **Stand:** 03.12.2026 (Release v2.3.0)
 - **Suite-Rolle:** Baustein 1 der End-to-End Automotive Suite (Eskalations- und Problemlösungs-Subroutine)
 
 Ein kompromissloser, streng daten- und faktenbasierter Problemlösungs-Skill für **Claude (Desktop, Web & Claude Code)**. Er kombiniert klassische Methoden des Qualitätsmanagements zu einer lückenlosen Audit-State-Machine nach der Formel **$Y = f(X)$**.
@@ -9,7 +9,11 @@ Ein kompromissloser, streng daten- und faktenbasierter Problemlösungs-Skill fü
 ## Einordnung in die End-to-End Automotive Suite
 1. **Baustein 1 (`dmaic-root-cause-architect`):** *Dieser Skill.* Eskalations- und Problemlösungs-Subroutine bei Gate-Verzug, RCAR-Kostenüberschreitung, fehlgeschlagenem `[FAKT-SERIE]`-Versuch oder kritischen Feld-Reklamationen.
 2. **Baustein 2 (`vda-kickoff-sla-architect`):** Präventive Reifegradabsicherung (VDA MLA RG0–RG7) im Simultaneous Engineering.
-3. **Baustein 3 (`workshop-readiness-architect`):** Globaler Servicenetz-Rollout (Workshop Readiness) ab RG6/RG7 bis SOP und EOP + 10 Jahre.
+3. **Baustein 3 (`aftersales-tech-leap-architect`):** Task-Force-Protokoll bei Technologiesprüngen im After-Sales (4-stufiges Eskalationsmodell).
+4. **Baustein 4 (`workshop-readiness-architect`):** Globaler Servicenetz-Rollout (Workshop Readiness) von RG4 bis SOP + 6 Monate.
+5. **Baustein 5 (`warranty-audit-architect`):** Gewährleistungsaudit und Schadteilanalyse (0-km / Feld / NTF), Regress und Kostenabsicherung.
+6. **Baustein 6 (`vda-63-process-audit-architect`):** Prozessaudit nach VDA 6.3 für Aftersales, OES, Remanufacturing, Feld-Eskalation und Lieferanten-Absicherung.
+7. **Baustein 7 (`aftersales-homologation-architect`):** Aftersales-Homologation: Crash-/Hardware-Gate für Reparaturverfahren, HV/BEV, ADAS/Software, D-Teile.
 
 ## Methoden-Architektur
 1. **DEFINE (Phase 0):** Messbare Soll/Ist-Abweichung ($Y$) und scharfe **IS / IS-NOT**-Abgrenzung.
@@ -22,6 +26,7 @@ Ein kompromissloser, streng daten- und faktenbasierter Problemlösungs-Skill fü
 * **Lösungsverbot:** Blockiert vorzeitige Lösungsvorschläge in den Analysephasen (Phase 0–2).
 * **Floskel-Blacklist:** Weist menschliches Versagen (*"Unachtsamkeit"*, *"Schulung"*, *"besser aufpassen"*) als Symptom zurück.
 * **Privacy-Gate:** Erzwingt anonymisierte Rollen statt Klarnamen und schützt vor der Eingabe vertraulicher Betriebsgeheimnisse.
+* **Funktionstrennung zu Baustein 7:** Ein freigegebenes A3-Protokoll entsperrt kein Crash-/Hardware-Gate. Es löst bei Baustein 7 die Neubewertung aus. Die Entsperrung entscheidet Baustein 7 zusätzlich auf Basis eines physischen Nachweises.
 
 ## Installation in Claude
 1. Lade die Dateien `SKILL.md`, `6M_KATALOG.md` und `A3_PROTOKOLL_VORLAGE.md` (oder die ZIP-Datei `dmaic-root-cause-architect.zip`) hoch.

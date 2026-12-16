@@ -1,6 +1,6 @@
 # LEVEL-3-KOMPETENZZENTRUM: INFRASTRUKTUR- & ZERTIFIZIERUNGS-AUDIT
 **Zweck:** Verbindliches Abnahmeprotokoll (6 Dimensionen) zur Kfz-GVO-konformen Freischaltung der ERP-Teile- und Reparaturberechtigung.  
-**Betrieb / Händler-ID:** `[Name / ID]` | **Markt / Cluster:** `[Land / A- oder B-Markt]` | **Auditor:** `[Rolle / Kürzel]` | **Datum:** `[TT.MM.JJJJ]`
+**Betrieb / Händler-ID:** `[Betriebs-Kürzel / ID]` | **Markt / Cluster:** `[Land / A- oder B-Markt]` | **Auditor:** `[Rolle / Kürzel]` | **Datum:** `[TT.MM.JJJJ]`
 
 ---
 

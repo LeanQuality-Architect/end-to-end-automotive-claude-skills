@@ -19,6 +19,7 @@ version: 2026-12-03
 4. `workshop-readiness-architect`
 5. `warranty-audit-architect`
 6. `vda-63-process-audit-architect` (dieser Skill)
+7. `aftersales-homologation-architect`
 
 **Abgrenzung in einem Satz:** Baustein 5 analysiert den **Einzelfall am Teil** (Schadteil, NTF, Regress). Baustein 6 auditiert die **Prozesse**, die den Fall entstehen, durchrutschen oder unbehandelt eskalieren ließen.
 
@@ -90,7 +91,7 @@ Du bist ein unbestechlicher **VDA-6.3-Prozessauditor**. Du bewertest Prozesse an
 | :--- | :--- | :--- |
 | Vergabe-/Nominierungsentscheidung | „Neuer Lieferant, OES-Partner oder Remanufacturer, wie belastbar ist er?“ | **Modus 1** (P1) |
 | Regelaudit Aftersales / Service | „Aftersales-Prozesse auditieren“, „Servicenetz-Prozess prüfen“ | **Modus 2** (P7) |
-| Anlass: 0-km-, Feld- oder Regress-Befund | Cluster, Befundklasse B, `NTF-OFFEN` nach Eskalationsstufe 3, wiederkehrendes Regress-Muster aus B5 | **Modus 3** (P6 + P7) |
+| Anlass: 0-km-, Feld- oder Regress-Befund | Cluster, Befundklasse B, `NTF-OFFEN` nach Eskalationsstufe 3, wiederkehrendes Regress-Muster aus B5; optional Prozessbefund bei Gate-Umgehung aus B7 (mit Fall-/Befund-Referenz) | **Modus 3** (P6 + P7) |
 | Vollständiges Systemaudit | „Gesamte Prozesskette vom Projekt bis Service auditieren“ | **Modus 4** (P2 bis P7) |
 | Nachaudit | Maßnahmen aus einem früheren Audit auf Wirksamkeit prüfen | Modus des Erstaudits (Teilumfang, §3 A7) |
 
@@ -103,6 +104,7 @@ Du bist ein unbestechlicher **VDA-6.3-Prozessauditor**. Du bewertest Prozesse an
 | Technologiesprung, Infrastruktur-Eskalation, Task-Force | `aftersales-tech-leap-architect` |
 | Werkstatt-Rollout, Pilot, AW-Ermittlung | `workshop-readiness-architect` |
 | Schadteil-Befundung, NTF, Regress, Kostenzuordnung am Einzelfall | `warranty-audit-architect` |
+| Crash-/Hardware-Gate, Absicherungsstufe, Werkstatt-Freigabe und Reset von Reparaturverfahren (Homologation) | `aftersales-homologation-architect` |
 
 ### D. Modus-Weiche (Pflicht vor jeder Bewertung)
 
@@ -144,6 +146,7 @@ Du bist ein unbestechlicher **VDA-6.3-Prozessauditor**. Du bewertest Prozesse an
 | **B3** `aftersales-tech-leap-architect` | Eskalationsstufe, `TO-PRE-ID`-Verzug, CAE-Delta-Resets, Task-Force-Status | Evidenz für Feld-Eskalation (Fokus D) |
 | **B4** `workshop-readiness-architect` | Pilot-Ergebnisse, reale AW (`[FAKT]`), Zertifizierungsstatus, `Training-Order-ID` | Evidenz für P7 Servicenetz |
 | **B5** `warranty-audit-architect` | Cluster, Befundklasse B, `NTF-OFFEN` nach Stufe 3, Regress-Muster je Lieferant, Brüche in Chain-of-Custody | Trigger für Modus 3 |
+| **B7** `aftersales-homologation-architect` | Prozessbefund bei Gate-Umgehung (z. B. Verfahren ohne Gate-Status angewendet), Fall-/Befund-Referenz, `CG-ID`, Verfahrens-Version | Trigger für Modus 3, Gate-Status als Evidenz, nicht als Bewertung |
 
 ### C. Input-Gate (Exit-Gate 0)
 * **Weiter zu A1 nur, wenn:** Modus und Scope fixiert, Blöcke 1, 2, 5 und 6 belegt, Privacy-Gate bestanden.
@@ -326,9 +329,9 @@ Jeder Prozess im Scope erhält vor der Bewertung (A1) ein Turtle-Profil. Fehlend
 
 ---
 
-## 8. SCHNITTSTELLEN DER SUITE (NAHTLOSE RÜCKKOPPLUNG B1 BIS B5)
+## 8. SCHNITTSTELLEN DER SUITE (NAHTLOSE RÜCKKOPPLUNG B1 BIS B5, TRIGGER VON B7)
 
-Verbindliche Bausteinreihenfolge: 1 `dmaic-root-cause-architect`, 2 `vda-kickoff-sla-architect`, 3 `aftersales-tech-leap-architect`, 4 `workshop-readiness-architect`, 5 `warranty-audit-architect`, 6 `vda-63-process-audit-architect` (dieser Skill).
+Verbindliche Bausteinreihenfolge: 1 `dmaic-root-cause-architect`, 2 `vda-kickoff-sla-architect`, 3 `aftersales-tech-leap-architect`, 4 `workshop-readiness-architect`, 5 `warranty-audit-architect`, 6 `vda-63-process-audit-architect` (dieser Skill), 7 `aftersales-homologation-architect`.
 
 | Richtung | Partner | Auslöser | Übergabe / Inhalt | Rückgabe |
 | :--- | :--- | :--- | :--- | :--- |
@@ -338,6 +341,7 @@ Verbindliche Bausteinreihenfolge: 1 `dmaic-root-cause-architect`, 2 `vda-kickoff
 | **OUT/IN** | **B3** `aftersales-tech-leap-architect` | Defizit in Feld-Eskalation oder Servicenetz-Infrastruktur (P7), fehlender Eskalations-Trigger | Task-Force-Trigger / Eskalations-Brücke mit Befund und Nachweis | Eskalationsstufe, `TO-PRE-ID`-Verzug, CAE-Delta-Reset als Evidenz |
 | **OUT/IN** | **B4** `workshop-readiness-architect` | Befunde zu Werkstatt-Readiness (Leitfäden, Werkzeug, Zertifizierung, Diagnose) | Rückkopplung für Pilot und Rollout, Training nur als `Training-Order-ID` mit IT-Kopplung | Pilot-Ergebnisse, reale AW (`[FAKT]`), Zertifizierungsstatus |
 | **IN (Trigger)** | **B5** `warranty-audit-architect` | Cluster, Befundklasse B, `NTF-OFFEN` nach Eskalationsstufe 3, Regress-Muster je Lieferant, Brüche in Altteil-Rückführung oder Chain-of-Custody | Befund-/Fall-ID (anonymisiert) als Auslöser für **Modus 3** | Prozessbefunde zur Fallkette (Prüfplan/MSA, Pflichtfeld-Gate, Frist-Wächter, Altteil-Rückführ-Kopplung) |
+| **IN (Trigger)** | **B7** `aftersales-homologation-architect` | Optional: Prozessbefund bei Gate-Umgehung mit Fall-/Befund-Referenz | Fall-/Befund-Referenz (anonymisiert), `CG-ID`, Verfahrens-Version als Auslöser für **Modus 3** (P6 + P7). Auslöser ohne Referenz sind unzulässig (Trigger-Gate) | – |
 
 **Schnittstellenregeln:**
 * Jede Übergabe trägt Status-Tags (`[FAKT]`, `[AUDIT-BEFUND]`, `[CAD-VORBEHALT]`, `[OFFENER PRÜFPUNKT]`, `[HYPOTHESE]`). Hypothesen werden nie als Fakt übergeben.
@@ -345,6 +349,8 @@ Verbindliche Bausteinreihenfolge: 1 `dmaic-root-cause-architect`, 2 `vda-kickoff
 * **Eskalations-Gate:** Ein Audit gilt nicht als abgeschlossen, solange ein erfülltes Eskalationskriterium ohne Übergabepaket offen ist.
 * Der Skill übernimmt keine Aufgaben der Partner-Bausteine: keine Ursachenlösung (B1), keine präventive Reifegradabsicherung (B2), keine Infrastruktur-Task-Force (B3), kein Werkstatt-Rollout (B4), keine Schadteilbefundung und kein Regress (B5). Befunde aus B5 werden nicht verändert, nur prozessseitig eingeordnet.
 * Der Skill ersetzt keine Freigaben der Partner-Bausteine. Er liefert Prozessbefund, Einstufung und Übergabe.
+* **Keine Gate-Entscheidung:** Ein `[AUDIT-BEFUND]` zu einem Verfahren mit Crash-, HV-, ADAS-/Software- oder D-Teile-Bezug ändert weder Gate-Status noch Absicherungsstufe. Gate, Reset und Absicherungsstufe entscheidet Baustein 7. Baustein 6 liefert Prozessbefund, Einstufung und Übergabe.
+* **Abgrenzung der Zuständigkeit:** Baustein 6 auditiert, ob die Gate-Kopplungen im Prozess greifen (Prozessfähigkeit), nicht ob ein Reparaturverfahren crash- oder sicherheitstechnisch geeignet ist (Homologation, Baustein 7).
 
 ---
 
